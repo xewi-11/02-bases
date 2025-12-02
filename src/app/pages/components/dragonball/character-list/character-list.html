@@ -1,0 +1,14 @@
+<h3>{{listName()}}</h3>
+        <ul>
+            @for(personaje of characters();track personaje.id; let idx=$index){
+                @if (
+                    personaje.power>500
+                ) {
+                    <li>{{idx + 1}}
+                         {{personaje.name}} -
+                            <span >Poder: {{personaje.power}}</span>
+                }@else{
+                    <li><strong>Aqui no hay nadie</strong></li>
+                }
+            }
+        </ul>

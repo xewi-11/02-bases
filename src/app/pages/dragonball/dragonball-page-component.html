@@ -1,0 +1,32 @@
+<h1> Dragonball Page</h1>
+<hr>
+<section class="row">
+    <div class="col-12 col-sm-6">
+        <h3>Agregar:{{name()}}</h3>
+        <input type="text" class="form-control mb-2" placeholder="Nombre del personaje" [value]="name()" (change)="name.set(txtName.value )" #txtName />
+        <input type="number" class="form-control mb-2" placeholder="Introduce poder" [value]="power()" (change)="power.set(+txtPower.value)"  #txtPower />
+        <button (click)="addCharacter()" class="mt-2 btn btn-primary">Agregar</button>
+    </div>
+    <div class="col-12 col-sm-6">
+        <h3>Listado</h3>
+        <ul>
+            @for(personaje of characters();track personaje.id; let idx=$index){
+                @if (
+                    personaje.power>500
+                ) {
+                    <li>{{idx + 1}}
+                         {{personaje.name}} -
+                            <span [ngClass]="'power'">Poder: {{personaje.power}}</span>
+                }@else{
+                    <li><strong>Aqui no hay nadie</strong></li>
+                }
+            }
+        </ul>
+    </div>
+</section>
+<style>
+    .power{
+
+       color:red;
+    }
+</style>
